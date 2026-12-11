@@ -39,12 +39,13 @@
   </div>
   <div class="navbar-menu">
     <div class="navbar-start">
-      <a class="navbar-item" href="#demo">Video</a>
-      <a class="navbar-item" href="#abstract">Abstract</a>
+      <a class="navbar-item" href="#demo">Videos</a>
       <a class="navbar-item" href="#overview">Overview</a>
+      <a class="navbar-item" href="#abstract">Abstract</a>
+      <a class="navbar-item" href="#dataset">Setup &amp; Dataset</a>
       <a class="navbar-item" href="#methodology">Methodology</a>
       <a class="navbar-item" href="#results">Results</a>
-      <a class="navbar-item" href="#videos">Videos</a>
+      <a class="navbar-item" href="#implementation">Details</a>
       <a class="navbar-item" href="#BibTeX">Citation</a>
     </div>
   </div>
@@ -118,16 +119,48 @@
 
 <section class="section" id="demo">
   <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Supplementary Video</h2>
+    <h2 class="title is-3 has-text-centered">Fully Autonomous Ex Vivo Suturing</h2>
     <div class="columns is-centered">
       <div class="column is-four-fifths">
         <div class="content has-text-centered">
+          <video controls autoplay loop muted playsinline preload="auto" poster="./static/images/llp_autonomous_example_poster.jpg" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <source src="./static/videos/llp_autonomous_example.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">Autonomous ex vivo suturing on skin-on pork belly with the dVRK-Si (4x speed).</p>
+        </div>
+      </div>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-centered">
+          <h3 class="title is-4">Summary Video</h3>
           <video controls muted playsinline preload="metadata" poster="./static/images/supplemental_poster.jpg" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
             <source src="./static/videos/suturebot2_supplemental.mp4" type="video/mp4">
             Your browser does not support the video tag.
           </video>
+          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">SutureBot2 supplementary video: autonomous wound closure on skin-on pork belly with the da Vinci Research Kit.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="overview">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-full">
+        <h2 class="title is-3 has-text-centered">Framework Overview</h2>
+        <div class="content has-text-centered">
+          <img src="./static/images/framework_overview.jpg" alt="SutureBot2 framework overview: suture planner, point tracker, high-level policy, low-level policy and RL Token." style="width: 100%; max-width: 900px; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
           <p class="subtitle is-5 has-text-centered" style="margin-top: 1rem;">
-            SutureBot2 supplementary video: autonomous wound closure on skin-on pork belly with the da Vinci Research Kit.
+            Images are used by the Suture Planner to generate target coordinates and update with the Point Tracker. A High-Level Policy issues text commands to steer the Low-Level Policy and trigger the RL Token module.
+          </p>
+          <p class="has-text-justified">
+            Our key insight is that wound closure decomposes into a real-time geometric problem (where to suture) and a high-precision dexterous problem (how to throw, tie, and cut). We address the first with an adaptive model-based planner coupled to a dynamic point tracker that maintains target coordinates through soft-tissue deformation, and the second with a goal-conditioned vision-language-action policy refined by online reinforcement learning on the precision-critical needle throw. A vision-language high-level policy routes between these modules, trained directly on free-form annotations through embedding-space clustering rather than a fixed task library.
+          </p>
+          <p class="has-text-justified">
+            Moving toward high autonomy (LoA 4) requires more robust performance, larger portions of the procedure, the ability to generate its own plans, and the ability to correct from mistakes and adapt to the scene. SutureBot2 addresses the full ex vivo suturing procedure: it proposes plans that the surgeon approves, and handles the dynamic procedure through point tracking, recovery, and replanning.
           </p>
         </div>
       </div>
@@ -152,7 +185,6 @@
     </div>
   </div>
 </section>
-
 <section class="section" id="highlights">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Highlights</h2>
@@ -164,29 +196,9 @@
     </div>
   </div>
 </section>
-
-<section class="section" id="overview">
+<section class="section" id="dataset">
   <div class="container is-max-desktop">
-    <div class="columns is-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3 has-text-centered">Framework Overview</h2>
-        <div class="content has-text-centered">
-          <img src="./static/images/framework_overview.png" alt="SutureBot2 framework overview: suture planner, point tracker, high-level policy, low-level policy and RL Token." style="width: 100%; max-width: 900px; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
-          <p class="subtitle is-5 has-text-centered" style="margin-top: 1rem;">
-            Images are used by the Suture Planner to generate target coordinates and update with the Point Tracker. A High-Level Policy issues text commands to steer the Low-Level Policy and trigger the RL Token module.
-          </p>
-          <p class="has-text-justified">
-            Our key insight is that wound closure decomposes into a real-time geometric problem (where to suture) and a high-precision dexterous problem (how to throw, tie, and cut). We address the first with an adaptive model-based planner coupled to a dynamic point tracker that maintains target coordinates through soft-tissue deformation, and the second with a goal-conditioned vision-language-action policy refined by online reinforcement learning on the precision-critical needle throw. A vision-language high-level policy routes between these modules, trained directly on free-form annotations through embedding-space clustering rather than a fixed task library.
-          </p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="experimental-setup">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Wound Closure Dataset</h2>
+    <h2 class="title is-3 has-text-centered">Experimental Setup &amp; Wound Closure Dataset</h2>
     <div class="columns">
       <div class="column">
         <div class="content">
@@ -194,7 +206,7 @@
           <p>
             We use a da Vinci Research Kit (dVRK) Si platform equipped with a Large Needle Driver (left arm) and a Mega SutureCut Needle Driver (right arm). Mounted 7mm borescopes provide close-range views 35mm from each wrist. The task surface is skin-on pork belly with 2&ndash;5cm linear incisions treated with synthetic blood for visual realism. Demonstrations primarily use 3-0 braided silk sutures across randomized tissue placements, incision sizes, and robot configurations.
           </p>
-          <img src="./static/images/experimental_setup.jpg" alt="Experimental setup: dual wrist-mounted borescopes, an endoscope, and needle drivers suturing on pork belly." style="width: 100%; max-width: 800px; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+          <img src="./static/images/experimental_setup.jpg" alt="Experimental setup: dual wrist-mounted borescopes, an endoscope, and needle drivers suturing on pork belly." style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
         </div>
       </div>
       <div class="column">
@@ -212,6 +224,31 @@
         </div>
       </div>
     </div>
+
+    <div class="columns is-centered">
+      <div class="column is-full">
+        <div class="content">
+          <h3 class="title is-4 has-text-centered">A Complete 29-Step Suturing Procedure</h3>
+          <p class="has-text-justified">
+            Demonstrations capture the complete suture procedure spanning 29 subtasks, including needle pickup, bimanual handovers, readjusting the needle grip, throwing the needle through the skin, suture manipulation, a full 2-1-1 surgical knot, and trimming the excess suture.
+          </p>
+          <img src="./static/images/task_breakdown.jpg" alt="The data collection protocol broken down into roughly 29 subtasks." style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-centered">
+          <h3 class="title is-4">Example Episode</h3>
+          <video controls muted playsinline preload="metadata" poster="./static/images/example_episode_poster.jpg" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <source src="./static/videos/example_episode.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">Example ex vivo episode with frame-level task descriptions overlaid (4x speed).</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -219,49 +256,77 @@
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Methodology</h2>
 
+    <div class="content">
+      <h3 class="title is-4">1. Adaptive Suture Planner with Dynamic Point Tracking</h3>
+      <p class="has-text-justified">
+        Images from the robot are passed through a fine-tuned YOLOv26 model, which predicts bounding boxes for the wound and any stitches in the scene. The wound box prompts SAM2 to generate a mask of the wound, which is then fitted with a spline. The detected knots and the spline are used to distribute target needle insertion and exit points based on surgeon-specified bite depth and suture spacing. To keep the planned coordinates valid as the tissue deforms, the targets are tracked in real time with EndoTracker, a surgical variant of CoTracker3.
+      </p>
+      <img src="./static/images/suture_planner_workflow.jpg" alt="Suture planner workflow: YOLOv26 detection, SAM2 segmentation, spline fit, and insertion/exit point placement." style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+    </div>
     <div class="columns is-centered">
       <div class="column is-four-fifths">
-        <div class="content">
-          <h3 class="title is-4">A Complete 29-Step Suturing Procedure</h3>
-          <p>
-            Demonstrations capture the complete suture procedure spanning 29 subtasks, including needle pickup, bimanual handovers, readjusting the needle grip, throwing the needle through the skin, suture manipulation, a full 2-1-1 surgical knot, and trimming the excess suture.
-          </p>
-          <img src="./static/images/task_breakdown.jpg" alt="The data collection protocol broken down into roughly 29 subtasks." style="width: 100%; max-width: 700px; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+        <div class="content has-text-centered">
+          <video controls muted playsinline preload="metadata" poster="./static/images/point_tracking_poster.jpg" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <source src="./static/videos/point_tracking.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">Planned insertion (green) and exit (blue) points tracked with EndoTracker as the tissue deforms (4x speed).</p>
         </div>
       </div>
     </div>
 
+    <div class="content" style="margin-top: 2.5rem;">
+      <h3 class="title is-4">2. Vision-Language High-Level Policy</h3>
+      <p class="has-text-justified">
+        Rather than classifying over a fixed task vocabulary, our high-level policy is a fine-tuned Qwen3-VL-4B-Instruct model that outputs free-form semantic commands from a 4-second sequence of endoscope images. Heterogeneous annotations from five annotators are embedded with BAAI/bge-large-en-v1.5 and grouped with k-means (k = 15); training samples uniformly across clusters to balance rare and frequent frames. At inference, needle-throw commands activate the low-level policy and RL Token module, while needle-pickup commands trigger a suture planner replan.
+      </p>
+      <p class="has-text-justified">
+        The fine-tuned Qwen3-VL-4B high-level policy is passed the current endoscope image plus four history images, roughly one second apart, with the prompt: &ldquo;You are a surgical robotics expert. Given a sequence of endoscope images from a robot performing suturing (oldest to newest, &sim;1 second apart), describe the current surgical action in a short phrase.&rdquo;
+      </p>
+    </div>
     <div class="columns is-centered">
       <div class="column is-four-fifths">
-        <div class="content">
-          <h3 class="title is-4">Adaptive Suture Planner with Dynamic Point Tracking</h3>
-          <p>
-            Images from the robot are passed through a fine-tuned YOLOv26 model, which predicts bounding boxes for the wound and any stitches in the scene. The wound box prompts SAM2 to generate a mask of the wound, which is then fitted with a spline. The detected knots and the spline are used to distribute target needle insertion and exit points based on surgeon-specified bite depth and suture spacing. To keep the planned coordinates valid as the tissue deforms, the targets are tracked in real time with EndoTracker, a surgical variant of CoTracker3.
-          </p>
-          <img src="./static/images/suture_planner_workflow.jpg" alt="Suture planner workflow: YOLOv26 detection, SAM2 segmentation, spline fit, and insertion/exit point placement." style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+        <div class="content has-text-centered">
+          <img src="./static/images/hlp_image_history.jpg" alt="High-level policy input: the current endoscope image and four history images (t-4 s to t)." style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">High-level policy input: current image and four history images.</p>
         </div>
       </div>
     </div>
-
     <div class="columns">
       <div class="column">
-        <div class="content">
-          <h3 class="title is-4">Vision-Language High-Level Policy</h3>
-          <p>
-            Rather than classifying over a fixed task vocabulary, our high-level policy is a fine-tuned Qwen3-VL-4B-Instruct model that outputs free-form semantic commands from a 4-second sequence of endoscope images. Heterogeneous annotations from five annotators are embedded with BAAI/bge-large-en-v1.5 and grouped with k-means (k = 15); training samples uniformly across clusters to balance rare and frequent frames. At inference, needle-throw commands activate the low-level policy and RL Token module, while needle-pickup commands trigger a suture planner replan.
-          </p>
-          <img src="./static/images/tsne_clusters.png" alt="t-SNE visualization of semantic label embeddings with k-means clustering (k = 15)." style="width: 100%; max-width: 800px; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+        <div class="content has-text-centered">
+          <video controls muted playsinline preload="metadata" poster="./static/images/hlp_example_output_poster.jpg" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <source src="./static/videos/hlp_example_output.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">Example free-form commands output by the high-level policy.</p>
         </div>
       </div>
       <div class="column">
-        <div class="content">
-          <h3 class="title is-4">Goal-Conditioned Low-Level Policy + Online RL</h3>
-          <p>
-            The low-level policy builds on GR00T-H and is steered toward the planned suture points through visual overlays: target insertion and exit points are rendered onto workspace images as green and blue markers. It is fine-tuned on a 7-hour point-labeled dataset that includes 3 hours of DAgger-style error-recovery data.
-          </p>
-          <p>
-            For the precision-critical top needle throw, we apply the RL Token framework: the base VLA is frozen and a compact readout from its visual features is trained online with a TD3 formulation over action chunks, regularized by a behavior-cloning loss, from sparse operator-scored rewards and teleoperated interventions.
-          </p>
+        <div class="content has-text-centered">
+          <img src="./static/images/tsne_clusters.png" alt="t-SNE visualization of semantic label embeddings with k-means clustering (k = 15)." style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">t-SNE of semantic label embeddings with k-means clustering (k = 15).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="content" style="margin-top: 2.5rem;">
+      <h3 class="title is-4">3. Goal-Conditioned Low-Level Policy + Online RL</h3>
+      <p class="has-text-justified">
+        The low-level policy builds on GR00T-H and is steered toward the planned suture points through visual overlays: target insertion and exit points are rendered onto workspace images as green and blue markers. It is fine-tuned on a 7-hour point-labeled dataset that includes 3 hours of DAgger-style error-recovery data.
+      </p>
+      <p class="has-text-justified">
+        For the precision-critical top needle throw, we apply the RL Token framework: the base VLA is frozen and a compact readout from its visual features is trained online with a TD3 formulation over action chunks, regularized by a behavior-cloning loss, from sparse operator-scored rewards and teleoperated interventions.
+      </p>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-centered">
+          <video controls autoplay loop muted playsinline preload="metadata" poster="./static/images/autonomous_needle_throw_poster.jpg" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <source src="./static/videos/autonomous_needle_throw.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">Autonomous needle throw by the low-level policy (1x speed).</p>
         </div>
       </div>
     </div>
@@ -349,89 +414,6 @@
     </div>
   </div>
 </section>
-
-<section class="section" id="videos">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Autonomous Wound Closure in Action</h2>
-    <div class="columns is-centered">
-      <div class="column is-four-fifths">
-        <div class="content has-text-justified">
-          <p>
-            Moving toward high autonomy (LoA 4) requires more robust performance, larger portions of the procedure, the ability to generate its own plans, and the ability to correct from mistakes and adapt to the scene. SutureBot2 addresses the full ex vivo suturing procedure: it proposes plans that the surgeon approves, and handles the dynamic procedure through point tracking, recovery, and replanning.
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <div class="columns is-centered">
-      <div class="column is-four-fifths">
-        <div class="content has-text-centered">
-          <h3 class="title is-4">Fully Autonomous Suturing</h3>
-          <video controls muted playsinline preload="metadata" poster="./static/images/llp_autonomous_example_poster.jpg" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
-            <source src="./static/videos/llp_autonomous_example.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">Autonomous ex vivo suturing on skin-on pork belly with the dVRK-Si (4x speed).</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="columns is-centered">
-      <div class="column is-four-fifths">
-        <div class="content has-text-centered">
-          <h3 class="title is-4">Example Episode</h3>
-          <video controls muted playsinline preload="metadata" poster="./static/images/example_episode_poster.jpg" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
-            <source src="./static/videos/example_episode.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">Example ex vivo episode with frame-level task descriptions overlaid (4x speed).</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="columns">
-      <div class="column">
-        <div class="content has-text-centered">
-          <h3 class="title is-4">Point Tracking</h3>
-          <video controls muted playsinline preload="metadata" poster="./static/images/point_tracking_poster.jpg" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
-            <source src="./static/videos/point_tracking.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">Planned insertion (green) and exit (blue) points tracked with EndoTracker as the tissue deforms (4x speed).</p>
-        </div>
-      </div>
-      <div class="column">
-        <div class="content has-text-centered">
-          <h3 class="title is-4">Autonomous Needle Throw</h3>
-          <video controls autoplay loop muted playsinline preload="metadata" poster="./static/images/autonomous_needle_throw_poster.jpg" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
-            <source src="./static/videos/autonomous_needle_throw.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">Autonomous needle throw by the low-level policy (1x speed).</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="columns is-centered">
-      <div class="column is-four-fifths">
-        <div class="content has-text-centered">
-          <h3 class="title is-4">High-Level Policy</h3>
-          <p class="has-text-justified">
-            The fine-tuned Qwen3-VL-4B high-level policy is passed the current endoscope image plus four history images, roughly one second apart, with the prompt: &ldquo;You are a surgical robotics expert. Given a sequence of endoscope images from a robot performing suturing (oldest to newest, &sim;1 second apart), describe the current surgical action in a short phrase.&rdquo;
-          </p>
-          <img src="./static/images/hlp_image_history.jpg" alt="High-level policy input: the current endoscope image and four history images (t-4 s to t)." style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
-          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">High-level policy input: current image and four history images.</p>
-          <video controls muted playsinline preload="metadata" poster="./static/images/hlp_example_output_poster.jpg" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
-            <source src="./static/videos/hlp_example_output.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-          </video>
-          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">Example free-form commands output by the high-level policy.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="section" id="implementation">
   <div class="container is-max-desktop">
     <div class="columns is-centered">
@@ -558,7 +540,6 @@
     </div>
   </div>
 </section>
-
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
     <h2 class="title is-3 has-text-centered">Citation</h2>
@@ -571,8 +552,6 @@
     </div>
   </div>
 </section>
-
-
 <footer class="footer">
   <div class="container">
     <div class="content has-text-centered">

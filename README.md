@@ -11,7 +11,12 @@ The website template was adapted from the [Nerfies project](https://nerfies.gith
 - Implementation Details section: the appendix of the earlier CoRL version (`SutureBot2.zip`).
 - `static/SutureBot2.pdf`: Jesse's own export of the CoRL version of the paper with the author list (Dec 10, 2026, 20 pages), used as the Paper link.
 - Dataset links: `SutureBot2_Supplemental/Link_to_dataset.txt`, which points to https://huggingface.co/datasets/jhaworth/SutureBot2.
-- Videos (re-encoded to H.264): `SutureBot2_Supplemental/SutureBot2.mp4` → `suturebot2_supplemental.mp4`; `wound_closure_pickup_handover.mp4` → `pickup_handover.mp4`; `wound_closure_pull_through.mp4` → `pull_through.mp4`.
+- Videos (re-encoded to H.264): `SutureBot2_Supplemental/SutureBot2.mp4` → `suturebot2_supplemental.mp4`; the other five videos and the high-level policy input figure come from the defense slides (slides 94–112).
+- Figures: the main figures (framework overview, setup, 29-subtask breakdown, planner workflow, example plans, challenges) are re-rendered at high resolution from the figure slides of `Wound Closure Paper/Figures.pptx` (fonts substituted, since Aptos isn't available, so the lettering differs very slightly from the paper). The result charts are the paper's 2000px-wide exports.
+
+## Page order
+
+Fully autonomous suturing video, summary video, framework overview, abstract and highlights, setup and dataset (with the 29-subtask figure and example episode), methodology (planner and point tracking, high-level policy, low-level policy and RL Token, each next to its video), results, implementation details, citation.
 
 ## Still open
 
