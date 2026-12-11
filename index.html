@@ -44,6 +44,7 @@
       <a class="navbar-item" href="#overview">Overview</a>
       <a class="navbar-item" href="#methodology">Methodology</a>
       <a class="navbar-item" href="#results">Results</a>
+      <a class="navbar-item" href="#videos">Videos</a>
       <a class="navbar-item" href="#BibTeX">Citation</a>
     </div>
   </div>
@@ -349,24 +350,82 @@
   </div>
 </section>
 
-<section class="section" id="clips">
+<section class="section" id="videos">
   <div class="container is-max-desktop">
-    <h2 class="title is-3 has-text-centered">Subtask Clips</h2>
+    <h2 class="title is-3 has-text-centered">Autonomous Wound Closure in Action</h2>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-justified">
+          <p>
+            Moving toward high autonomy (LoA 4) requires more robust performance, larger portions of the procedure, the ability to generate its own plans, and the ability to correct from mistakes and adapt to the scene. SutureBot2 addresses the full ex vivo suturing procedure: it proposes plans that the surgeon approves, and handles the dynamic procedure through point tracking, recovery, and replanning.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-centered">
+          <h3 class="title is-4">Fully Autonomous Suturing</h3>
+          <video controls muted playsinline preload="metadata" poster="./static/images/llp_autonomous_example_poster.jpg" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <source src="./static/videos/llp_autonomous_example.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">Autonomous ex vivo suturing on skin-on pork belly with the dVRK-Si (4x speed).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-centered">
+          <h3 class="title is-4">Example Episode</h3>
+          <video controls muted playsinline preload="metadata" poster="./static/images/example_episode_poster.jpg" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <source src="./static/videos/example_episode.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">Example ex vivo episode with frame-level task descriptions overlaid (4x speed).</p>
+        </div>
+      </div>
+    </div>
+
     <div class="columns">
       <div class="column">
         <div class="content has-text-centered">
-          <video controls autoplay loop muted playsinline style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
-            <source src="./static/videos/pickup_handover.mp4" type="video/mp4">
+          <h3 class="title is-4">Point Tracking</h3>
+          <video controls muted playsinline preload="metadata" poster="./static/images/point_tracking_poster.jpg" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <source src="./static/videos/point_tracking.mp4" type="video/mp4">
+            Your browser does not support the video tag.
           </video>
-          <p class="subtitle is-6">Needle pickup and handover</p>
+          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">Planned insertion (green) and exit (blue) points tracked with EndoTracker as the tissue deforms (4x speed).</p>
         </div>
       </div>
       <div class="column">
         <div class="content has-text-centered">
-          <video controls autoplay loop muted playsinline style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
-            <source src="./static/videos/pull_through.mp4" type="video/mp4">
+          <h3 class="title is-4">Autonomous Needle Throw</h3>
+          <video controls autoplay loop muted playsinline preload="metadata" poster="./static/images/autonomous_needle_throw_poster.jpg" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <source src="./static/videos/autonomous_needle_throw.mp4" type="video/mp4">
+            Your browser does not support the video tag.
           </video>
-          <p class="subtitle is-6">Pulling the suture through</p>
+          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">Autonomous needle throw by the low-level policy (1x speed).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-centered">
+          <h3 class="title is-4">High-Level Policy</h3>
+          <p class="has-text-justified">
+            The fine-tuned Qwen3-VL-4B high-level policy is passed the current endoscope image plus four history images, roughly one second apart, with the prompt: &ldquo;You are a surgical robotics expert. Given a sequence of endoscope images from a robot performing suturing (oldest to newest, &sim;1 second apart), describe the current surgical action in a short phrase.&rdquo;
+          </p>
+          <img src="./static/images/hlp_image_history.jpg" alt="High-level policy input: the current endoscope image and four history images (t-4 s to t)." style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">High-level policy input: current image and four history images.</p>
+          <video controls muted playsinline preload="metadata" poster="./static/images/hlp_example_output_poster.jpg" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <source src="./static/videos/hlp_example_output.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="subtitle is-6 has-text-centered" style="margin-top: 0.75rem;">Example free-form commands output by the high-level policy.</p>
         </div>
       </div>
     </div>
