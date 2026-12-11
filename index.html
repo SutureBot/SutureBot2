@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="SutureBot2: A Framework for Autonomous Ex Vivo Suturing.">
+  <meta name="keywords" content="SutureBot2, SutureBot, Wound Closure, Robotics, Surgical Robotics, dVRK, Imitation Learning, Reinforcement Learning, Autonomous Suturing">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SutureBot2: A Framework for Autonomous Ex Vivo Suturing</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a class="navbar-item" href="#home">
+      <strong>SutureBot2</strong>
+    </a>
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start">
+      <a class="navbar-item" href="#demo">Video</a>
+      <a class="navbar-item" href="#abstract">Abstract</a>
+      <a class="navbar-item" href="#overview">Overview</a>
+      <a class="navbar-item" href="#methodology">Methodology</a>
+      <a class="navbar-item" href="#results">Results</a>
+      <a class="navbar-item" href="#BibTeX">Citation</a>
+    </div>
+  </div>
+</nav>
+
+
+<section class="hero" id="home">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">SutureBot2: A Framework for Autonomous Ex Vivo Suturing</h1>
+
+                  <div class="is-size-5 publication-authors">
+            <span class="author-block">Jesse Haworth<sup>1</sup>,</span>
+            <span class="author-block">Juo-Tung Chen<sup>1</sup>,</span>
+            <span class="author-block">Nigel Nelson<sup>2</sup>,</span>
+            <span class="author-block">Shelby Haworth<sup>1</sup>,</span>
+            <span class="author-block">Xinhao Chen<sup>1</sup>,</span>
+            <span class="author-block">Fausto Kang<sup>3</sup>,</span>
+            <span class="author-block">Mickey Eagleson<sup>4</sup>,</span>
+            <span class="author-block">Jeffrey Jopling<sup>4</sup>,</span>
+            <span class="author-block">Ji Woong Kim<sup>5</sup>,</span>
+            <span class="author-block">Chelsea Finn<sup>5</sup>,</span>
+            <span class="author-block">Axel Krieger<sup>1</sup></span>
+          </div>
+
+          <div class="is-size-6 publication-authors" style="margin-top: 0.5rem;">
+            <span class="author-block"><sup>1</sup>Department of Mechanical Engineering, Johns Hopkins University,</span>
+            <span class="author-block"><sup>2</sup>NVIDIA,</span>
+            <span class="author-block"><sup>3</sup>Department of Biomedical Engineering, Johns Hopkins University,</span>
+            <span class="author-block"><sup>4</sup>General Surgery, Johns Hopkins Medicine,</span>
+            <span class="author-block"><sup>5</sup>Department of Computer Science, Stanford University</span>
+          </div>
+
+          <div class="is-size-5 publication-conference">
+            Under review
+          </div>
+
+          <!-- Institution Logos -->
+          <div class="institution-logos" style="margin: 1.5rem 0; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 1.5rem;">
+            <img src="./static/images/jhu_logo.jpg" alt="Johns Hopkins University" style="height: 35px !important; width: auto !important; opacity: 1;" />
+            <img src="./static/images/nvidia_logo.jpg" alt="NVIDIA" style="height: 35px !important; width: auto !important; opacity: 1;" />
+            <img src="./static/images/logo_stanford.jpeg" alt="Stanford University" style="height: 35px !important; width: auto !important; opacity: 1;" />
+          </div>
+
+          <div class="publication-links">
+            <span class="link-block">
+              <a href="static/SutureBot2.pdf" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon">
+                    <i class="fas fa-file-pdf"></i>
+                </span>
+                <span>Paper</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <!-- Dataset link from SutureBot2_Supplemental/Link_to_dataset.txt. -->
+              <a href="https://huggingface.co/datasets/jhaworth/SutureBot2" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon">
+                    <i class="far fa-images"></i>
+                </span>
+                <span>Dataset</span>
+              </a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="demo">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Supplementary Video</h2>
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-centered">
+          <video controls muted playsinline preload="metadata" poster="./static/images/supplemental_poster.jpg" style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <source src="./static/videos/suturebot2_supplemental.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+          <p class="subtitle is-5 has-text-centered" style="margin-top: 1rem;">
+            SutureBot2 supplementary video: autonomous wound closure on skin-on pork belly with the da Vinci Research Kit.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="abstract">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Suturing remains a challenge for robot learning due to the complexities of real tissue and long horizon dexterous manipulation. <a href="https://suturebot.github.io/">SutureBot</a> achieved simple phantom suturing using VLAs and manual point goal conditioning. We introduce SutureBot2, a framework for autonomous ex vivo wound closure that integrates real-time suture planning, high-level task reasoning, and dexterous low-level control. Our architecture pairs an adaptive suture planner and point tracker with a fine-tuned vision-language model that learns from unstructured semantic labels via embedding-space clustering. We leverage online reinforcement learning to refine low-level needle-throwing precision.
+          </p>
+          <p>
+            Evaluated on skin-on pork belly using the da Vinci Research Kit, SutureBot2 achieves an average subtask success rate of 72.7% across a complete 29-step procedure encompassing needle manipulation, full 2-1-1 surgical knot tying, and suture trimming, a substantially more complete procedure than any prior work. Finally, we contribute the largest public robotic suturing dataset, featuring 20 hours of ex vivo demonstrations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="highlights">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Highlights</h2>
+    <div class="columns is-multiline is-centered has-text-centered">
+      <div class="column is-one-quarter"><p class="title is-2">29</p><p class="subtitle is-6">subtask procedure, from needle pickup to suture trimming</p></div>
+      <div class="column is-one-quarter"><p class="title is-2">72.7%</p><p class="subtitle is-6">average subtask success, fully autonomous routing</p></div>
+      <div class="column is-one-quarter"><p class="title is-2">79.8%</p><p class="subtitle is-6">average subtask success, oracle high-level routing</p></div>
+      <div class="column is-one-quarter"><p class="title is-2">20 h</p><p class="subtitle is-6">of ex vivo demonstrations, the largest robotic suturing dataset to date</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="overview">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Framework Overview</h2>
+        <div class="content has-text-centered">
+          <img src="./static/images/framework_overview.png" alt="SutureBot2 framework overview: suture planner, point tracker, high-level policy, low-level policy and RL Token." style="width: 100%; max-width: 900px; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+          <p class="subtitle is-5 has-text-centered" style="margin-top: 1rem;">
+            Images are used by the Suture Planner to generate target coordinates and update with the Point Tracker. A High-Level Policy issues text commands to steer the Low-Level Policy and trigger the RL Token module.
+          </p>
+          <p class="has-text-justified">
+            Our key insight is that wound closure decomposes into a real-time geometric problem (where to suture) and a high-precision dexterous problem (how to throw, tie, and cut). We address the first with an adaptive model-based planner coupled to a dynamic point tracker that maintains target coordinates through soft-tissue deformation, and the second with a goal-conditioned vision-language-action policy refined by online reinforcement learning on the precision-critical needle throw. A vision-language high-level policy routes between these modules, trained directly on free-form annotations through embedding-space clustering rather than a fixed task library.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experimental-setup">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Wound Closure Dataset</h2>
+    <div class="columns">
+      <div class="column">
+        <div class="content">
+          <h3 class="title is-4">Experimental Setup</h3>
+          <p>
+            We use a da Vinci Research Kit (dVRK) Si platform equipped with a Large Needle Driver (left arm) and a Mega SutureCut Needle Driver (right arm). Mounted 7mm borescopes provide close-range views 35mm from each wrist. The task surface is skin-on pork belly with 2&ndash;5cm linear incisions treated with synthetic blood for visual realism. Demonstrations primarily use 3-0 braided silk sutures across randomized tissue placements, incision sizes, and robot configurations.
+          </p>
+          <img src="./static/images/experimental_setup.jpg" alt="Experimental setup: dual wrist-mounted borescopes, an endoscope, and needle drivers suturing on pork belly." style="width: 100%; max-width: 800px; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">
+          <h3 class="title is-4">Dataset</h3>
+          <p>
+            The dataset contains 20 hours of ex vivo suturing, including 7 hours of semantic action labels, 7 hours of point annotations, and 853 images annotated with wound segmentation masks and bounding boxes. Synchronized 30 Hz RGB images and kinematics are stored in LeRobot v2.1 format. It is substantially larger than JIGSAWS (3 hours, phantom tissue) and SutureBot (6 hours, phantom tissue), and is the first to provide semantic labels for the complete procedure.
+          </p>
+          <p class="has-text-centered">
+            <a href="https://huggingface.co/datasets/jhaworth/SutureBot2" class="button is-normal is-rounded is-dark">
+              <span class="icon"><i class="far fa-images"></i></span>
+              <span>SutureBot2 Dataset on Hugging Face</span>
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="methodology">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Methodology</h2>
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="content">
+          <h3 class="title is-4">A Complete 29-Step Suturing Procedure</h3>
+          <p>
+            Demonstrations capture the complete suture procedure spanning 29 subtasks, including needle pickup, bimanual handovers, readjusting the needle grip, throwing the needle through the skin, suture manipulation, a full 2-1-1 surgical knot, and trimming the excess suture.
+          </p>
+          <img src="./static/images/task_breakdown.jpg" alt="The data collection protocol broken down into roughly 29 subtasks." style="width: 100%; max-width: 700px; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+        </div>
+      </div>
+    </div>
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="content">
+          <h3 class="title is-4">Adaptive Suture Planner with Dynamic Point Tracking</h3>
+          <p>
+            Images from the robot are passed through a fine-tuned YOLOv26 model, which predicts bounding boxes for the wound and any stitches in the scene. The wound box prompts SAM2 to generate a mask of the wound, which is then fitted with a spline. The detected knots and the spline are used to distribute target needle insertion and exit points based on surgeon-specified bite depth and suture spacing. To keep the planned coordinates valid as the tissue deforms, the targets are tracked in real time with EndoTracker, a surgical variant of CoTracker3.
+          </p>
+          <img src="./static/images/suture_planner_workflow.jpg" alt="Suture planner workflow: YOLOv26 detection, SAM2 segmentation, spline fit, and insertion/exit point placement." style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+        </div>
+      </div>
+    </div>
+
+    <div class="columns">
+      <div class="column">
+        <div class="content">
+          <h3 class="title is-4">Vision-Language High-Level Policy</h3>
+          <p>
+            Rather than classifying over a fixed task vocabulary, our high-level policy is a fine-tuned Qwen3-VL-4B-Instruct model that outputs free-form semantic commands from a 4-second sequence of endoscope images. Heterogeneous annotations from five annotators are embedded with BAAI/bge-large-en-v1.5 and grouped with k-means (k = 15); training samples uniformly across clusters to balance rare and frequent frames. At inference, needle-throw commands activate the low-level policy and RL Token module, while needle-pickup commands trigger a suture planner replan.
+          </p>
+          <img src="./static/images/tsne_clusters.png" alt="t-SNE visualization of semantic label embeddings with k-means clustering (k = 15)." style="width: 100%; max-width: 800px; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">
+          <h3 class="title is-4">Goal-Conditioned Low-Level Policy + Online RL</h3>
+          <p>
+            The low-level policy builds on GR00T-H and is steered toward the planned suture points through visual overlays: target insertion and exit points are rendered onto workspace images as green and blue markers. It is fine-tuned on a 7-hour point-labeled dataset that includes 3 hours of DAgger-style error-recovery data.
+          </p>
+          <p>
+            For the precision-critical top needle throw, we apply the RL Token framework: the base VLA is frozen and a compact readout from its visual features is trained online with a TD3 formulation over action chunks, regularized by a behavior-cloning loss, from sparse operator-scored rewards and teleoperated interventions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="results">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Results</h2>
+
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <div class="content">
+          <h3 class="title is-4">End-to-End Ex Vivo Suturing</h3>
+          <p>
+            Evaluated across the full 29-subtask sequence over 10 trials on skin-on pork belly, the low-level policy achieves an average subtask success rate of 79.8% under human oracle commands and 72.7% under autonomous high-level policy commands. The system executes long, uninterrupted autonomous chains, including the entire progression from initial needle pickup through pulling the suture through, and a full standalone 2-1-1 surgical knot followed by cutting the remaining suture ends.
+          </p>
+          <img src="./static/images/llp_subtask_success.png" alt="Low-level policy subtask success rates on ex vivo tissue, oracle vs. HLP commands." style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+          <p class="has-text-centered is-size-6">Low-level policy subtask success rates on ex vivo tissue (n = 10 trials per subtask, n = 290 total). Error bars: Clopper-Pearson 95% CI.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="columns">
+      <div class="column">
+        <div class="content">
+          <h3 class="title is-4">Suture Planner</h3>
+          <p>
+            On a held-out test set of 35 endoscopic frames, wound detection achieves 88.6% mean IoU with zero missed detections, SAM2 segmentation achieves 66.3% mean IoU (79.2% Dice), and stitch detection achieves a 94.4% F1 score with 98.3% recall. The end-to-end planning pipeline delivers target points with an average round-trip latency of 677 ms.
+          </p>
+          <img src="./static/images/suture_planner_metrics.png" alt="Suture planner detection and segmentation metrics." style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">
+          <h3 class="title is-4">Example Suture Plans</h3>
+          <p>
+            Green points indicate insertion locations, red points indicate exit locations, and the orange line shows the fitted spline along the wound centerline. The planner adapts to existing stitches, instruments in the scene, and varying wound lengths.
+          </p>
+          <img src="./static/images/suture_planner_examples.jpg" alt="Example suture planner outputs across varied wound states." style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+        </div>
+      </div>
+    </div>
+
+    <div class="columns">
+      <div class="column">
+        <div class="content">
+          <h3 class="title is-4">Point Tracking</h3>
+          <p>
+            EndoTracker achieves the lowest error when tracking against ground truth (1.31% of the image diagonal), outperforming both the static baseline (2.33%) and CoTracker3 (3.53%).
+          </p>
+          <img src="./static/images/point_tracking.png" alt="Point tracking evaluation comparing CoTracker3 and EndoTracker." style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">
+          <h3 class="title is-4">High-Level Policy</h3>
+          <p>
+            Across 1,334 rated labels, balanced sampling with k = 15 clusters achieves the highest accuracy (76.7%), ahead of k = 30 clustering (76.1%) and unclustered training (74.1%). Removing image history (63.9%) or using the smaller Qwen3-2B model degrades performance.
+          </p>
+          <img src="./static/images/hlp_accuracy.png" alt="High-level policy label accuracy across training configurations." style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+        </div>
+      </div>
+    </div>
+
+    <div class="columns">
+      <div class="column">
+        <div class="content">
+          <h3 class="title is-4">RL Token and Point Conditioning</h3>
+          <p>
+            On the top needle throw (20 trials per condition), RL Token achieved 12/20 successes versus 11/20 for the imitation-learning baseline, 6/20 without conditioning, and 5/20 without the planner/tracker. RL Token also minimizes entry-puncture error; a Friedman omnibus test showed a significant overall difference in throw error (p = 0.019). Pairwise success-rate comparisons did not reach significance at N = 20.
+          </p>
+          <img src="./static/images/needle_throw_results.png" alt="Top needle throw success rate and throw error across conditions." style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+        </div>
+      </div>
+      <div class="column">
+        <div class="content">
+          <h3 class="title is-4">Ex Vivo Suturing Challenges</h3>
+          <p>
+            A major challenge was the needle rotating in the gripper during throwing, along with placing the suture end deep enough into the gripper to cut. The robot occasionally struggled with small depth-perception errors. In a small reference study, human operators sometimes pulled the suture through the skin or broke it, failure modes the robot did not encounter, though the humans could recover from all failures, unlike the robot.
+          </p>
+          <img src="./static/images/ex_vivo_challenges.jpg" alt="Failure modes of the robot system and human users during ex vivo suturing." style="width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="clips">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Subtask Clips</h2>
+    <div class="columns">
+      <div class="column">
+        <div class="content has-text-centered">
+          <video controls autoplay loop muted playsinline style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <source src="./static/videos/pickup_handover.mp4" type="video/mp4">
+          </video>
+          <p class="subtitle is-6">Needle pickup and handover</p>
+        </div>
+      </div>
+      <div class="column">
+        <div class="content has-text-centered">
+          <video controls autoplay loop muted playsinline style="max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+            <source src="./static/videos/pull_through.mp4" type="video/mp4">
+          </video>
+          <p class="subtitle is-6">Pulling the suture through</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="implementation">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3 has-text-centered">Implementation Details</h2>
+        <!-- Content from the appendix of the earlier (CoRL) version of the paper. -->
+        <div class="content">
+          <details>
+            <summary><strong>High-level policy training</strong></summary>
+            <p>
+              The HLP was trained by fully fine-tuning the VLM architecture on 8 NVIDIA A100 GPUs for 5,000 steps using a learning rate of 2&times;10<sup>-5</sup> and a batch size of 14. Checkpoints are evaluated using a held-out validation episode from which 200 frames are uniformly sampled. For each observation, the model predicts an action text string, and we compute the semantic similarity against the ground-truth annotation. To evaluate this consistently across human variation, both text labels are normalized by mapping known synonyms to canonical forms and embedded using BAAI/bge-large-en-v1.5. The training checkpoint that maximizes the average cosine similarity across the validation set is selected for deployment.
+            </p>
+          </details>
+          <details>
+            <summary><strong>RL Token hyperparameters</strong></summary>
+            <div class="columns">
+              <div class="column">
+                <table class="table is-narrow is-fullwidth">
+                  <thead><tr><th colspan="2">Autoencoder architecture</th></tr></thead>
+                  <tbody>
+                    <tr><td>Bottleneck width d<sub>rl</sub></td><td>2048</td></tr>
+                    <tr><td>Number of RL tokens</td><td>1</td></tr>
+                    <tr><td>Encoder transformer layers / heads</td><td>3 / 2</td></tr>
+                    <tr><td>Decoder transformer layers / heads</td><td>4 / 2</td></tr>
+                    <tr><td>Decoder query groups</td><td>8</td></tr>
+                    <tr><td>Reconstruction loss</td><td>MSE</td></tr>
+                    <tr><td>VLM LayerNorm on backbone features</td><td>true</td></tr>
+                  </tbody>
+                </table>
+                <table class="table is-narrow is-fullwidth">
+                  <thead><tr><th colspan="2">Autoencoder training</th></tr></thead>
+                  <tbody>
+                    <tr><td>Training steps</td><td>10,000</td></tr>
+                    <tr><td>Global batch size</td><td>64</td></tr>
+                    <tr><td>Optimizer</td><td>AdamW</td></tr>
+                    <tr><td>Learning rate</td><td>5.5&times;10<sup>-4</sup></td></tr>
+                    <tr><td>Weight decay</td><td>0</td></tr>
+                    <tr><td>Warmup ratio (linear)</td><td>0.05</td></tr>
+                    <tr><td>Gradient clip norm</td><td>0.5</td></tr>
+                    <tr><td>Image size (H &times; W)</td><td>224 &times; 392</td></tr>
+                  </tbody>
+                </table>
+                <table class="table is-narrow is-fullwidth">
+                  <thead><tr><th colspan="2">Rollout, reward, and replay buffer</th></tr></thead>
+                  <tbody>
+                    <tr><td>Base VLA action horizon H</td><td>50</td></tr>
+                    <tr><td>RL chunk horizon C</td><td>25</td></tr>
+                    <tr><td>Execution horizon E</td><td>25</td></tr>
+                    <tr><td>Reference action context H<sub>ctx</sub></td><td>50</td></tr>
+                    <tr><td>Online buffer capacity</td><td>200,000</td></tr>
+                    <tr><td>Warmup seed episodes</td><td>25</td></tr>
+                    <tr><td>Terminal reward r<sub>T</sub></td><td>1 (success) / 0 (failure)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="column">
+                <table class="table is-narrow is-fullwidth">
+                  <thead><tr><th colspan="2">Actor</th></tr></thead>
+                  <tbody>
+                    <tr><td>MLP hidden dims</td><td>[512, 512, 512, 512]</td></tr>
+                    <tr><td>Normalization / activation</td><td>LayerNorm / ReLU</td></tr>
+                    <tr><td>Output action chunk length C</td><td>25</td></tr>
+                    <tr><td>Fixed standard deviation</td><td>0.05</td></tr>
+                    <tr><td>Reference-action dropout probability</td><td>0.5</td></tr>
+                    <tr><td>Normalized action clip</td><td>5.0</td></tr>
+                    <tr><td>Behavior-cloning weight &beta;</td><td>0.05</td></tr>
+                  </tbody>
+                </table>
+                <table class="table is-narrow is-fullwidth">
+                  <thead><tr><th colspan="2">Critic ensemble</th></tr></thead>
+                  <tbody>
+                    <tr><td>MLP hidden dims</td><td>[512, 512, 512, 512]</td></tr>
+                    <tr><td>Normalization / activation</td><td>LayerNorm / ReLU</td></tr>
+                    <tr><td>Ensemble size</td><td>4</td></tr>
+                    <tr><td>Critic conditions on reference action</td><td>yes</td></tr>
+                    <tr><td>Target-policy smoothing std / clip</td><td>0.1 / &plusmn;0.2</td></tr>
+                    <tr><td>Ensemble loss reduction</td><td>mean</td></tr>
+                  </tbody>
+                </table>
+                <table class="table is-narrow is-fullwidth">
+                  <thead><tr><th colspan="2">Online RL training</th></tr></thead>
+                  <tbody>
+                    <tr><td>Discount factor &gamma;</td><td>0.97</td></tr>
+                    <tr><td>Target Polyak averaging &tau;</td><td>0.005</td></tr>
+                    <tr><td>Critic : actor update ratio</td><td>2</td></tr>
+                    <tr><td>Updates per executed chunk</td><td>20</td></tr>
+                    <tr><td>Replay sampling batch size</td><td>256</td></tr>
+                    <tr><td>TD target clip range</td><td>[0, 1]</td></tr>
+                    <tr><td>Actor / critic learning rate</td><td>3&times;10<sup>-4</sup> / 3&times;10<sup>-4</sup></td></tr>
+                    <tr><td>Optimizer weight decay</td><td>0</td></tr>
+                    <tr><td>Gradient clip norm</td><td>20</td></tr>
+                    <tr><td>Action smoothness &beta; / order / horizon</td><td>0.005 / 2 / 25</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary><strong>Low-level policy hyperparameters</strong></summary>
+            <table class="table is-narrow is-fullwidth">
+              <tbody>
+                <tr><th colspan="2"><em>Optimization</em></th></tr>
+                <tr><td>Optimizer</td><td>AdamW</td></tr>
+                <tr><td>Learning rate</td><td>3&times;10<sup>-5</sup></td></tr>
+                <tr><td>Weight decay</td><td>1&times;10<sup>-5</sup></td></tr>
+                <tr><td>LR schedule</td><td>Cosine decay</td></tr>
+                <tr><td>Warmup ratio (linear)</td><td>0.05</td></tr>
+                <tr><td>Action horizon (timesteps)</td><td>50</td></tr>
+                <tr><td>Action normalization</td><td>Temporal z-score</td></tr>
+                <tr><td>Vision-language backbone</td><td>Unfrozen</td></tr>
+                <tr><th colspan="2"><em>Data augmentation</em></th></tr>
+                <tr><td>Random crop probability</td><td>0.95</td></tr>
+                <tr><td>Random rotation range</td><td>&plusmn;5&deg;</td></tr>
+                <tr><td>Coarse pixel dropout probability</td><td>0.5</td></tr>
+                <tr><td>Color jitter: brightness / contrast / saturation / hue</td><td>0.12 / 0.15 / 0.15 / 0.02</td></tr>
+                <tr><td>Multi-view dropout probability</td><td>0.25</td></tr>
+                <tr><td>State dropout probability</td><td>1.0</td></tr>
+              </tbody>
+            </table>
+            <p class="is-size-7">State dropout is set to 1.0 to force the policy to rely on visual inputs rather than dVRK kinematics.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3 has-text-centered">Citation</h2>
+    <div class="content">
+      <pre><code>@misc{haworth2026suturebot2,
+  author = {Haworth, Jesse and Chen, Juo-Tung and Nelson, Nigel and Haworth, Shelby and Chen, Xinhao and Kang, Fausto and Eagleson, Mickey and Jopling, Jeffrey and Kim, Ji Woong and Finn, Chelsea and Krieger, Axel},
+  title  = {SutureBot2: A Framework for Autonomous Ex Vivo Suturing},
+  year   = {2026},
+}</code></pre>
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <p>
+        SutureBot2 - A Framework for Autonomous Ex Vivo Suturing
+      </p>
+      <p>
+        <a href="static/SutureBot2.pdf" class="button is-small is-dark">
+          <span class="icon">
+            <i class="fas fa-file-pdf"></i>
+          </span>
+          <span>Download Paper</span>
+        </a>
+        <a href="https://huggingface.co/datasets/jhaworth/SutureBot2" class="button is-small is-dark">
+          <span class="icon">
+            <i class="far fa-images"></i>
+          </span>
+          <span>Dataset</span>
+        </a>
+        <a href="https://suturebot.github.io/" class="button is-small is-dark">
+          <span class="icon">
+            <i class="fas fa-link"></i>
+          </span>
+          <span>SutureBot (NeurIPS 2025)</span>
+        </a>
+      </p>
+      <p class="is-size-7">
+        This website template was adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page.
+      </p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
